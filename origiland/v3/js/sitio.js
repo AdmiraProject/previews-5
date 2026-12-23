@@ -45,8 +45,22 @@
     return { n, w: m ? { m1: 7.4, m2: 8, m3: 8.4, m4: 10.5 }[datos.tamano] : { m1: 10.5, m2: 12.5, m3: 14, m4: 17 }[datos.tamano] };
   }
   const quita = () => $$(':scope>.ed', resp).forEach(x => x.remove());
+  /* al cargar, un edificio pequeño crece debajo de la pregunta; si no cabe sin tocarla, no sale */
+  function muestra() {
+    const a = hero.getBoundingClientRect(), k = Math.max(a.width / 1500, a.height / 843.75), m = innerWidth < 640;
+    hero.style.setProperty('--esc', k);
+    if (hero.classList.contains('responde')) return;
+    const libre = (campo.offsetParent.offsetTop + campo.offsetTop + campo.offsetHeight + (movil.matches ? 14 : 22)) / k + (843.75 - a.height / k) / 2;
+    let n = 0;
+    for (const arboles of [true, false]) for (let i = 4; i > 1 && !n; i--) {
+      quita(); resp.insertAdjacentHTML('beforeend', D.edificio({ n: i, w: m ? 8 : 13, p: m || !movil.matches ? 3 : 2.5, azotea: false, arboles }));
+      if (resp.lastElementChild.getBBox().y >= libre) n = i;
+    }
+    if (!n) quita();
+    hero.classList.toggle('vista', !!n);
+  }
   function responde() {
-    quita(); const f = forma(), alto = hero.offsetHeight / Math.max(hero.offsetWidth / 1500, hero.offsetHeight / 843.75), tope = (843.75 - alto) / 2 + 10;
+    hero.classList.remove('vista'); quita(); const f = forma(), alto = hero.offsetHeight / Math.max(hero.offsetWidth / 1500, hero.offsetHeight / 843.75), tope = (843.75 - alto) / 2 + 10;
     do { quita(); resp.insertAdjacentHTML('beforeend', D.edificio(f)); } while (resp.lastElementChild.getBBox().y < tope && --f.n > 1);
     $('#resp-t').textContent = rotulo() + ' · ' + TAM[datos.tamano];
     barra.hidden = false; hero.classList.add('responde'); $('#continuar').focus({ preventScroll: true });
@@ -54,7 +68,7 @@
     if (scrollY > y) scrollTo({ top: y });
     clearTimeout(reloj); reloj = setTimeout(abrir, quieto ? 600 : 3400);
   }
-  function deshace() { clearTimeout(reloj); hero.classList.remove('responde'); barra.hidden = true; quita(); }
+  function deshace() { clearTimeout(reloj); hero.classList.remove('responde'); barra.hidden = true; quita(); muestra(); }
   function sigueCampo() {
     const dos = campo.classList.contains('dos'), s = dos ? hT : hA;
     if (!s.value) { campo.classList.add('falta'); s.setAttribute('aria-invalid', 'true'); sub.textContent = dos ? 'Elige un tamaño para seguir.' : 'Elige una alcaldía para seguir.'; return s.focus(); }
@@ -62,6 +76,7 @@
     if (dos) responde(); else etapa(2, true);
   }
   if (resp) {
+  muestra(); let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; muestra(); } });
   campo.addEventListener('submit', e => { e.preventDefault(); sigueCampo(); });
   hA.addEventListener('change', () => { campo.classList.remove('falta'); datos.alcaldia = hA.value; sub.innerHTML = sub0; });
   hT.addEventListener('change', () => { campo.classList.remove('falta'); });

@@ -93,7 +93,7 @@
 
   /* ---------- Edificio en la foto: centrado, de frente ---------- */
   function edificio(o) {
-    const { w = 14, n = 4, dm = 9, p = 3, arboles = true } = o, e = .34, a = -w / 2, P = cam.P;
+    const { w = 14, n = 4, dm = 9, p = 3, arboles = true, azotea = true } = o, e = .34, a = -w / 2, P = cam.P;
     let s = `<g class="huella">${poly([P(a - .6, dm - 1.6, 0), P(-a + .6, dm - 1.6, 0), P(-a + .2, dm + 1, 0), P(a - .2, dm + 1, 0)], 'csom')}</g>`;
     const losa = (l, r, d, z, i) => { /* vuela 0.6 m: se ve su canto y su cara de abajo o de arriba */
       const q = d - .6, y = z > cam.ojo ? z - e : z; return poly([P(l - .35, q, y), P(r + .35, q, y), P(r + .2, d + .1, y), P(l - .2, d + .1, y)], z > cam.ojo ? 'so2' : 'pi') + poly([P(l - .35, q, z - e), P(r + .35, q, z - e), P(r + .35, q, z), P(l - .35, q, z)], 'lo');
@@ -106,9 +106,9 @@
       q += losa(l, r, d, (i + 1) * p);
       if (alto || (i === n - 1)) { /* azotea con jardín y pérgola */
         const zt = n * p, dj = d - .2, k = P(1, dj, 0)[0] - P(0, dj, 0)[0]; let g = '';
-        [-.34, .3].forEach((t, j) => { const b = P(t * (r - l), dj, zt); g += jacaranda(b[0], b[1], k * (j ? 2.7 : 3.1), 5 + j, 0); });
+        if (azotea) [-.34, .3].forEach((t, j) => { const b = P(t * (r - l), dj, zt); g += jacaranda(b[0], b[1], k * (j ? 2.7 : 3.1), 5 + j, 0); });
         for (let x = l + .8, j = 0; x < r - .4; x += 1.25, j++) { const b = P(x, dj, zt); g += mata(b[0], b[1] + 2, k * 1.5, j + 3); }
-        const cg = caraFoto(d + .5), m = (r - l) * .17; if (w > 9) g = [-m, -m / 3, m / 3, m].map(x => seg(cg, x, zt, x, zt + 2.3, 'per')).join('') + Array.from({ length: 13 }, (_, j) => seg(cg, -m - .4 + (2 * m + .8) * j / 12, zt + 2.3, -m - .4 + (2 * m + .8) * j / 12, zt + 2.48, 'per')).join('') + seg(cg, -m - .5, zt + 2.3, m + .5, zt + 2.3, 'per2') + g;
+        const cg = caraFoto(d + .5), m = (r - l) * .17; if (azotea && w > 9) g = [-m, -m / 3, m / 3, m].map(x => seg(cg, x, zt, x, zt + 2.3, 'per')).join('') + Array.from({ length: 13 }, (_, j) => seg(cg, -m - .4 + (2 * m + .8) * j / 12, zt + 2.3, -m - .4 + (2 * m + .8) * j / 12, zt + 2.48, 'per')).join('') + seg(cg, -m - .5, zt + 2.3, m + .5, zt + 2.3, 'per2') + g;
         q = g + q;
       }
       if (i === n - 2 && n > 2) { /* jardineras en el retiro del último nivel */

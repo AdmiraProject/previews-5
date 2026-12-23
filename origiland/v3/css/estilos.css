@@ -51,13 +51,13 @@ h1{font-size:60px;line-height:64px;letter-spacing:-1.8px}
 .linea-foto *{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .lote{fill:rgba(124,99,253,.1);stroke:#fff;stroke-width:2.5}
 .responde .hero-c{opacity:0;transform:translateY(-16px);visibility:hidden;transition:opacity .35s var(--e3),transform .5s var(--e2),visibility 0s .35s}
-#respuesta .lote{fill-opacity:0}.js #respuesta .lote{stroke-dasharray:1;stroke-dashoffset:1;animation:traza 1.2s .5s var(--e3) forwards}
+#respuesta .lote{fill-opacity:0;vector-effect:none;stroke-width:calc(2.5px / var(--esc,1))}.js #respuesta .lote{stroke-dasharray:1;stroke-dashoffset:1;animation:traza 1.2s .5s var(--e3) forwards}
 #respuesta .csom,#respuesta .nivel,#respuesta .arbol-f{opacity:0}
-.js .responde #respuesta .lote{animation:traza 1.2s .5s var(--e3) forwards,llena .5s .5s forwards}
-.responde #respuesta .csom{animation:sale .8s 1s forwards}
-.responde #respuesta .vi,.responde #respuesta .luz{animation:vidrio 1.1s 2.3s var(--e3) both}@keyframes vidrio{from{fill-opacity:.5}to{fill-opacity:.94}}
-.responde #respuesta .nivel{animation:sube .8s calc(1.15s + var(--i)*.22s) var(--e2) forwards}
-.responde #respuesta .arbol-f{animation:sube .8s 1.9s var(--e2) forwards}
+.js :is(.responde,.vista) #respuesta .lote{animation:traza 1.2s .5s var(--e3) forwards,llena .5s .5s forwards}
+:is(.responde,.vista) #respuesta .csom{animation:sale .8s 1s forwards}
+:is(.responde,.vista) #respuesta :is(.vi,.luz){animation:vidrio 1.1s 2.3s var(--e3) both}@keyframes vidrio{from{fill-opacity:.5}to{fill-opacity:.94}}
+:is(.responde,.vista) #respuesta .nivel{animation:sube .8s calc(1.15s + var(--i)*.22s) var(--e2) forwards}
+:is(.responde,.vista) #respuesta .arbol-f{animation:sube .8s 1.9s var(--e2) forwards}
 @keyframes traza{to{stroke-dashoffset:0}}@keyframes llena{to{fill-opacity:1}}@keyframes sale{to{opacity:1}}@keyframes sube{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 .resp{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 12px 12px 20px;border-radius:20px;background:#fff;box-shadow:0 16px 30px -8px rgba(21,10,49,.3);animation:nace .6s 2.2s var(--e2) both}
 .resp div{margin-right:18px}.resp b{display:block;font-weight:500;font-size:18px;line-height:22px}.resp span{font-size:14px;line-height:18px;color:var(--g);white-space:nowrap}
