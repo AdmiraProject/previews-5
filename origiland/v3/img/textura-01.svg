@@ -1,0 +1,39 @@
+<svg width="4374" height="2490" viewBox="0 0 4374 2490" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_8021_2227)">
+<rect width="4374" height="2490" fill="#52369C"/>
+<g clip-path="url(#clip1_8021_2227)">
+<path d="M3405.66 -200H3731.34C4647.91 -200 5392 543.953 5392 1460.36V1736.64C5392 2653.05 4647.91 3397 3731.34 3397H3405.66C2489.09 3397 1745 2653.05 1745 1736.64V1460.36C1745 543.953 2489.09 -200 3405.66 -200Z" fill="url(#paint0_linear_8021_2227)"/>
+<g filter="url(#filter0_i_8021_2227)">
+<path d="M3679.18 376.292H3457.82C2834.53 376.292 2329.23 881.497 2329.23 1504.67V1692.44C2329.23 2315.62 2834.53 2820.82 3457.82 2820.82H3679.18C4302.47 2820.82 4807.77 2315.62 4807.77 1692.44V1504.67C4807.77 881.497 4302.47 376.292 3679.18 376.292ZM4354.28 1657.95C4354.28 2053.14 4033.86 2373.38 3638.72 2373.38H3498.39C3103.14 2373.38 2782.84 2053.02 2782.84 1657.95V1538.93C2782.84 1143.74 3103.26 823.505 3498.39 823.505H3638.72C4033.98 823.505 4354.28 1143.86 4354.28 1538.93V1657.95Z" fill="url(#paint1_linear_8021_2227)"/>
+</g>
+<path d="M3638.72 823.505H3498.28C3103.09 823.505 2782.72 1143.81 2782.72 1538.93V1658.07C2782.72 2053.19 3103.09 2373.5 3498.28 2373.5H3638.72C4033.91 2373.5 4354.28 2053.19 4354.28 1658.07V1538.93C4354.28 1143.81 4033.91 823.505 3638.72 823.505Z" fill="#492D91"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_8021_2227" x="2329.23" y="376.292" width="2478.54" height="2448.53" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.11 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_8021_2227"/>
+</filter>
+<linearGradient id="paint0_linear_8021_2227" x1="2847.39" y1="181.249" x2="4438.62" y2="3156.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#52369C"/>
+<stop offset="1" stop-color="#472B8F"/>
+</linearGradient>
+<linearGradient id="paint1_linear_8021_2227" x1="3293.27" y1="2686.44" x2="4287.29" y2="573.094" gradientUnits="userSpaceOnUse">
+<stop stop-color="#52369C"/>
+<stop offset="0.650784" stop-color="#45298F"/>
+<stop offset="1" stop-color="#402782"/>
+</linearGradient>
+<clipPath id="clip0_8021_2227">
+<rect width="4374" height="2490" fill="white"/>
+</clipPath>
+<clipPath id="clip1_8021_2227">
+<rect width="3647" height="3597" fill="white" transform="translate(1745 -200)"/>
+</clipPath>
+</defs>
+</svg>
