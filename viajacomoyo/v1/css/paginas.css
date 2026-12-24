@@ -1,0 +1,296 @@
+/* cabecera de paginas interiores */
+.cab.sub{background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:.2s ease-in}
+.js .cab.sub{animation:none}
+.sub .cab-logo{position:relative;left:auto;top:auto;transform:none;margin:0 auto 0 14px}
+.subnav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.subnav ul{display:flex;gap:30px}
+.subnav a{position:relative;font-size:15px;line-height:20px;font-weight:600;color:var(--gris);transition:.3s ease-in}
+.subnav a::after{content:"";position:absolute;inset:-14px -8px}
+.subnav a:hover,.subnav a[aria-current]{color:var(--negro)}
+
+/* portada de pagina */
+.cara{position:relative;height:80vh;min-height:560px;margin-bottom:75px;overflow:hidden;background:#8d8d8d;color:#fff}
+.cara.con{margin-bottom:50px}
+.cara img,.cara video{position:absolute;inset:0}
+.cara video{opacity:0;transition:opacity .6s linear}.cara video.lista{opacity:1}
+.cara.con::after{content:"";position:absolute;inset:0;background:radial-gradient(100% 36% at 50% 50%,rgba(0,0,0,.46),rgba(0,0,0,.4) 22%,rgba(0,0,0,.27) 45%,rgba(0,0,0,.12) 68%,rgba(0,0,0,.03) 88%,transparent)}
+@media(min-width:1200px){.cara.con::after{background:radial-gradient(1050px 66% at 50% 50%,rgba(0,0,0,.46),rgba(0,0,0,.4) 22%,rgba(0,0,0,.27) 45%,rgba(0,0,0,.12) 68%,rgba(0,0,0,.03) 88%,transparent)}}
+/* las portadas con foto se acercan despacio, solas */
+.cara:not(.cine):not(:has(video)) img{animation:acerca 16s ease-in-out infinite alternate}
+@media(min-width:1921px){.cara.cine img{animation:acerca 16s ease-in-out infinite alternate}}
+@keyframes acerca{to{transform:scale(1.08)}}
+.cara-t{position:absolute;z-index:2;left:0;right:0;top:50%;padding:0 100px;transform:translateY(-50%);text-align:center}
+.cara h1{font-size:60px;line-height:1;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.cara h1 em{line-height:.9}
+.carga{position:fixed;inset:0;z-index:400;background:var(--crema);pointer-events:none;animation:sale 1.5s var(--curva) both}
+@keyframes sale{to{opacity:0;visibility:hidden}}
+
+/* bloque de texto */
+.dice{width:750px;max-width:calc(100% - 50px);margin:0 auto 125px;text-align:center}
+.dice h1,.dice h2{font-size:36px;line-height:38px;margin-bottom:40px}
+.dice p{max-width:620px;margin:0 auto 40px}
+.dice p:last-child{margin-bottom:0}
+.dice .chica{font-size:15px;line-height:22px;color:var(--gris)}
+.dice .datos{font-weight:600;margin-bottom:12px}
+.dice .datos+.chica{margin-bottom:40px}
+.dice .datos+.botones{margin-top:40px}
+.botones{display:grid;justify-items:center;gap:40px}
+.botones .boton{min-width:365px}
+.dice .enlace{margin-bottom:5px}
+
+/* lista que cambia la foto */
+.acor{padding:0 100px;margin-bottom:125px}
+.acor-fila{width:1240px;max-width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.acor-copia{width:570px;flex:0 1 570px}
+.acor-copia>h2{font-size:36px;line-height:40px;text-align:center;margin-bottom:40px}
+.acor ul.items{width:380px;max-width:100%;margin:0 auto}
+.acor-item{border-top:1px solid #B9BDB9;border-bottom:1px solid #B9BDB9;margin-bottom:-1px}
+.acor-item h3{font:inherit;letter-spacing:0}
+.acor-b{position:relative;display:flex;align-items:center;width:100%;min-height:61px;padding:19px 60px 19px 30px;text-align:left;font-weight:600;font-size:18px;line-height:23px;transition:color .3s ease-in}
+.acor-b:hover{color:var(--teal)}
+.acor-b::before,.acor-b::after{content:"";position:absolute;right:30px;top:50%;width:20px;height:2px;margin-top:-1px;background:currentColor;transition:transform .3s ease-in}
+.acor-b[aria-expanded=false]::after{transform:rotate(90deg)}
+.acor-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--curva)}
+.acor-p>div{overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
+.abierto>.acor-p{grid-template-rows:1fr}.abierto>.acor-p>div{visibility:visible;transition-delay:0s}
+.acor-p>div>div{padding:0 30px 28px}
+.acor-p p{color:var(--gris);font-size:17px;line-height:25px}
+.acor-p p+p{margin-top:10px}
+.acor-p .enlace{margin-top:20px}
+.acor-dato{color:var(--negro)!important;font-weight:600}
+html:not(.js) .acor-p{grid-template-rows:1fr}html:not(.js) .acor-p>div{visibility:visible}
+.acor-fotos{position:relative;width:620px;flex:0 1 620px;aspect-ratio:620/775;overflow:hidden}
+.acor-fotos img{position:absolute;inset:0;opacity:0;transition:opacity .75s ease}
+.acor-fotos img.ve{opacity:1}
+.pie-foto::before{content:"";position:absolute;z-index:-1;left:-20px;bottom:-16px;width:640px;height:110px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.pie-foto{position:absolute;left:20px;bottom:16px;z-index:2;color:#fff;font-size:15px;line-height:20px;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+/* dia por dia */
+.dias-v .acor-fila{align-items:flex-start}
+.dias-v .acor-copia{width:560px;flex-basis:560px}
+.dias-v ul.items{width:100%}
+.dias-v .acor-b{padding-left:0}.dias-v .acor-p>div>div{padding-left:104px;padding-right:20px}
+.dias-v .n{flex:0 0 104px;color:var(--teal);font-weight:600}
+.dias-v .acor-fotos{position:sticky;top:calc(var(--cab) + 24px);max-height:calc(100vh - var(--cab) - 48px)}
+.dias-v .orden{margin-top:22px;font-size:15px;line-height:22px;color:var(--gris)}
+
+/* catalogo de viajes */
+.catalogo{background:#fff;padding:45px 0 64px;margin-bottom:125px;scroll-margin-top:var(--cab)}
+.catalogo>h2{font-size:36px;line-height:40px;text-align:center;margin-bottom:64px;padding:0 25px}
+.catalogo.con-filtros>h2{margin-bottom:36px}
+.filtros{width:1294px;max-width:calc(100% - 50px);margin:0 auto 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.filtros label span{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--gris)}
+.filtros select{width:100%;height:48px;padding:0 28px 0 0;border:0;border-bottom:1px solid var(--negro);border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230B1820' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center;font:600 18px/24px Manrope,sans-serif;color:var(--negro);-webkit-appearance:none;appearance:none;cursor:pointer}
+.filtros-pie{width:1294px;max-width:calc(100% - 50px);margin:0 auto 34px;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:16px}
+.filtros-pie button{position:static}
+.reja{width:1294px;max-width:calc(100% - 50px);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:64px 32px}
+.ficha a{display:block}
+.ficha-foto{aspect-ratio:410/526;overflow:hidden;background:var(--linea)}
+.ficha-foto img{transition:.6s var(--curva)}
+@media(hover:hover){.ficha a:hover img{transform:scale(1.05)}}
+.ficha h3{font-size:22px;line-height:26px;font-weight:600;letter-spacing:-.01em;margin:32px 0 10px}
+.ficha p{font-size:17px;line-height:25px;color:var(--gris)}
+.ficha .precio{margin-top:4px;color:var(--negro);font-weight:600;font-variant-numeric:tabular-nums}
+.vacio{width:560px;max-width:calc(100% - 50px);margin:40px auto 60px;text-align:center}
+.vacio p{margin-bottom:28px;font-size:22px;line-height:31px}
+.lista-nota{margin:56px auto 0;padding:0 25px;text-align:center;font-size:15px;line-height:23px;color:var(--gris)}
+.lista-boton{margin-top:50px;text-align:center}.lista-boton .boton{min-width:365px}
+
+/* los meses: escena de viajes grupales */
+.meses{position:relative;height:100vh;height:100svh;min-height:640px;margin-bottom:125px;overflow:hidden;background:var(--negro);color:#fff}
+.mes-foto{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--curva)}
+.mes-foto.ve{opacity:1}
+.mes-foto img{position:absolute;inset:0;transform:scale(1.02)}
+.mes-foto.ve img{transition:transform 6s linear;transform:scale(1.08)}
+.meses::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.54),rgba(0,0,0,.24) 40%,transparent 62%),linear-gradient(270deg,rgba(0,0,0,.42),transparent 34%)}
+.meses-in{position:absolute;z-index:2;left:max(100px,calc(50% - 620px));right:max(100px,calc(50% - 620px));top:var(--cab);bottom:0;display:flex;align-items:center;justify-content:space-between}
+.meses h2{font-size:26px;line-height:32px;margin-bottom:22px}
+.meses li button{display:block;font:italic 500 clamp(64px,min(8.6vw,15vh),170px)/.98 Cormorant,Georgia,serif;letter-spacing:-.03em;color:#fff;opacity:.66;transition:opacity .3s ease-in;padding:2px 0;text-align:left}
+.meses li button:hover{opacity:.85}.meses li button[aria-pressed=true]{opacity:1}
+.mes-datos{align-self:flex-end;width:340px;margin-bottom:70px;display:grid}
+.mes-dato{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s var(--curva),visibility 0s .6s}
+.mes-dato.ve{opacity:1;visibility:visible;transition:opacity .6s var(--curva) .3s}
+.mes-dato h3{font-size:26px;line-height:31px;font-weight:600;letter-spacing:-.015em;margin-bottom:8px}
+.mes-dato p{margin-bottom:24px}
+
+/* de la tarde a la noche: escena de Viajes Pro */
+.velada{position:relative;background:var(--negro);color:#fff;margin-bottom:125px}
+.velada .cielo{position:relative;height:100vh;min-height:600px;overflow:hidden}
+.velada .cielo img,.velada .cielo video{position:absolute;inset:0}
+.velada .cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 30%,transparent 52%,rgba(0,0,0,.55))}
+.velada-t{position:absolute;z-index:3;left:25px;right:25px;bottom:12vh;text-align:center}
+.velada h2{font-size:72px;line-height:1}
+.velada h2 em{display:block}
+.velada p{margin:20px auto 0;max-width:460px}
+.velada.viva{height:340vh}
+.viva .velada-e{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.velada.viva .cielo{position:absolute;inset:0;height:auto;min-height:0;will-change:opacity}
+
+/* el arco: escena de Bodas */
+.arco{position:relative;margin-bottom:125px;text-align:center}
+.arco-t{padding:0 25px 50px}
+.arco-t h2{font-size:72px;line-height:1}
+.arco-t h2 em{display:block}
+.arco-film{position:relative;height:90vh;overflow:hidden;background:#b9b3a8}
+.arco-film img,.arco-film video{position:absolute;inset:0}
+.arco-c{padding:26px 25px 0;color:var(--gris)}
+.arco.viva{height:270vh}
+.arco.viva .arco-e{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.arco.viva .arco-film{position:absolute;inset:0;height:auto;will-change:clip-path}
+.arco.viva .arco-t{position:absolute;z-index:3;left:0;right:0;top:calc(var(--cab) + 5vh);padding:0 25px}
+.arco.viva .arco-c{position:absolute;z-index:3;left:0;right:0;bottom:44px;padding:0 25px;color:#fff;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+
+/* la frase: escena de A la medida */
+.carta{width:1040px;max-width:calc(100% - 50px);margin:0 auto 125px;text-align:center;scroll-margin-top:110px}
+.frase{overflow-wrap:anywhere;font:italic 500 64px/80px Cormorant,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.hueco{cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;font:inherit;letter-spacing:inherit;display:inline;transition:.3s ease-in}
+.hueco .t{color:var(--teal);border-bottom:2px solid var(--aqua);transition:.3s ease-in}
+.hueco .ult{white-space:nowrap}.hueco .ult.larga{white-space:normal}
+.hueco:hover .t{color:var(--negro)}
+.hueco.falta .t{color:#547079;border-bottom-style:dashed}
+.hueco.nuevo{animation:escribe .8s var(--curva)}
+@keyframes escribe{0%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 -5% 0 0)}}
+.carta p.va{margin:40px auto 34px}
+.carta .aparte{margin-top:34px}
+.acor .campo{margin:0}
+.acor .campo input,.acor .campo select{height:52px}
+.pistas{font-size:15px!important;line-height:22px!important;margin-top:8px}
+
+/* recorrido de cada viaje */
+.trayecto{padding:0 100px;margin-bottom:125px;text-align:center}
+.trayecto h2{font-size:18px;line-height:25px;font-weight:600;letter-spacing:0;margin-bottom:26px}
+.trayecto ol{width:1100px;max-width:100%;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .32em;font:italic 500 72px/84px Cormorant,Georgia,serif;letter-spacing:-.02em}
+.trayecto li{white-space:nowrap}
+.trayecto li:not(:last-child)::after{content:"";display:inline-block;width:.42em;height:1.5px;margin:0 0 .24em .3em;background:var(--teal);vertical-align:baseline}
+.js .trayecto li{opacity:.28;transition:opacity .6s var(--curva)}.js .trayecto li.pasa{opacity:1}
+
+/* incluye y pagos */
+.cuentas{width:1040px;max-width:calc(100% - 50px);margin:0 auto 125px}
+.cuentas>h2{font-size:36px;line-height:40px;text-align:center;margin-bottom:56px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 100px}
+.dos.una{grid-template-columns:minmax(0,560px);justify-content:center}
+.dos h3{font-size:18px;line-height:25px;font-weight:600;margin-bottom:14px}
+.dos li{padding:14px 0;border-top:1px solid #CFCEC6;font-size:18px;line-height:25px}
+.pagos{display:grid;grid-template-columns:repeat(4,1fr)}
+.pagos li{position:relative;padding:34px 24px 0 0;border-top:1px solid var(--negro)}
+.pagos li::before{content:"";position:absolute;left:0;top:-5.5px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.pagos strong{display:block;font-size:36px;line-height:40px;font-weight:500;letter-spacing:-.025em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.pagos span{display:block;max-width:200px;font-size:17px;line-height:25px;color:var(--gris)}
+.cuentas .chica{margin-top:36px;font-size:15px;line-height:22px;color:var(--gris);text-align:center}
+
+/* fotos con lugar */
+.viajes.fotos{margin-bottom:125px}
+.fotos .viaje h3{margin-bottom:0;font-weight:500;font-size:18px}
+.fotos .viaje-datos{padding-top:22px}
+.fotos .viajes-pie{margin-top:30px}
+
+/* preguntas */
+.dudas{width:750px;max-width:calc(100% - 50px);margin:0 auto 125px}
+.dudas>h2{font-size:36px;line-height:40px;text-align:center;margin-bottom:40px}
+.dudas .acor-b{padding-left:0}.dudas .acor-p>div>div{padding-left:0;padding-right:60px}
+.dudas .acor-p p{font-size:18px;line-height:27px}
+
+/* copia con lista dentro de imagen y texto */
+.par-lista{display:grid;gap:12px;margin-top:55px;font-size:18px;line-height:25px}
+.par-lista.pasos{counter-reset:p}
+.par-copia .con-l::before{display:none}
+.par-raya{position:relative;height:1px;width:115px;margin:27px auto 0;background:currentColor;opacity:.45}
+.par-raya+*{margin-top:27px!important}
+
+/* resenas de ejemplo */
+.muestras{width:1240px;max-width:calc(100% - 50px);margin:0 auto 125px;text-align:center}
+.muestras h2{font-size:36px;line-height:40px;margin-bottom:14px}
+.muestras .aviso{font-size:15px;line-height:22px;color:var(--gris);margin-bottom:56px}
+.muestras-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.muestras figure{display:flex;flex-direction:column;align-items:center}
+.muestras figure img{width:84px;height:84px;border-radius:50%}
+.muestras .estrellas{margin:22px 0 16px}
+.muestras blockquote{font-size:20px;line-height:30px;text-wrap:pretty}
+.muestras figcaption{display:grid;justify-items:center;gap:6px;margin-top:20px;font-size:16px;font-weight:600}
+.muestras .sitio{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--gris)}
+.muestras .sitio svg{width:18px;height:18px}
+
+.fin{padding:0 25px;margin-bottom:125px;text-align:center}
+.fin h2{font-size:52px;line-height:56px;margin-bottom:36px}
+.fin .boton{min-width:365px}
+
+/* bodas */
+.boda{background:#fff;--teal:var(--rosa-texto);--aqua:var(--rosa);--crema:#fff}
+.boda em{font-size:1.2em}
+.boda main em{color:var(--rosa-texto)}.boda .cara em{color:#fff}
+.boda main .boton:not(.linea),.boda .cita .boton:not(.linea){background:var(--rosa);border-color:var(--rosa);color:var(--negro)}
+.boda main .boton:not(.linea):hover,.boda .cita .boton:not(.linea):hover{background:var(--negro);border-color:var(--negro);color:#fff}
+.boda .enlace::before{background:var(--rosa)}
+.boda .cab-logo,.boda .cab-logo img{height:44px}
+.boda .menu-logo{width:200px}
+.boda .viajes{padding-top:0}
+
+/* barra fija del viaje en movil */
+.barra{display:none}
+
+/* contacto y paginas cortas */
+.corta{padding:calc(var(--cab) + 90px) 25px 0}
+.corta .dice{max-width:100%}
+.contacto{width:1040px;max-width:100%;margin:0 auto 125px;display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.contacto .boton{width:100%;margin-top:26px}
+.contacto .legal{font-size:14px;line-height:20px;color:var(--gris);margin-top:14px}
+.contacto .legal a{text-decoration:underline;text-underline-offset:3px;color:var(--negro)}
+.contacto dl{margin:0}.contacto dt{font-size:14px;line-height:20px;font-weight:600;color:var(--gris)}
+.contacto dd{margin:2px 0 26px;font-size:20px;line-height:29px}
+.contacto dd a{display:inline-block;padding:6px 0;transition:.3s ease-in}.contacto dd a:hover{color:var(--teal)}
+
+@media(max-width:1239px){.acor,.trayecto{padding:0 50px}.cara-t{padding:0 50px}.acor-fila{gap:40px}.meses-in{left:50px;right:50px}}
+@media(max-width:1023px){.subnav{display:none}.reja{grid-template-columns:repeat(2,1fr)}.filtros{grid-template-columns:1fr 1fr;gap:18px 32px}.muestras-fila{gap:32px}.pagos{grid-template-columns:1fr 1fr;row-gap:50px}.trayecto ol{font-size:54px;line-height:66px}.dos{gap:0 50px}.contacto{gap:50px}.frase{font-size:50px;line-height:64px}}
+@media(max-width:767px){
+.sub .cab-logo{position:absolute;left:50%;top:4px;transform:translateX(-50%);margin:0}
+.cara{height:80vh;height:80svh;margin-bottom:60px}.cara.con{margin-bottom:60px}
+.cara-t{padding:0 25px}
+.cara h1{font-size:45px;line-height:42px}
+.dice{margin-bottom:50px}
+.dice h1,.dice h2{font-size:28px;line-height:36.4px;margin-bottom:25px}
+.dice p{margin-bottom:25px}.dice .datos{margin-bottom:8px}.dice .datos+.chica{margin-bottom:25px}
+.botones{gap:25px}.botones .boton{min-width:0;width:303px;max-width:100%}
+.acor{padding:0 25px;margin-bottom:50px}
+.acor-fila{flex-direction:column;gap:40px}
+.acor-copia,.dias-v .acor-copia{width:100%;flex:none}
+.acor-copia>h2{font-size:28px;line-height:33px}
+.acor ul.items{width:340px;max-width:100%}
+.dias-v ul.items{width:100%}
+.acor-b{min-height:46px;padding-top:13px;padding-bottom:13px;font-size:17px;line-height:20px}
+.acor-p p{font-size:16px;line-height:24px}
+.acor-fotos,.dias-v .acor-fotos{position:relative;top:0;max-height:none;width:calc(100% + 50px);margin:0 -25px;flex:none;aspect-ratio:1}
+.dias-v .n{flex-basis:92px;font-size:16px}.dias-v .acor-p>div>div{padding-left:92px;padding-right:0}
+.dias-v .acor-fila{flex-direction:column}
+.catalogo{padding:30px 0 38px;margin-bottom:50px}
+.catalogo>h2,.cuentas>h2,.dudas>h2{font-size:30px;line-height:35px;margin-bottom:36px}
+.filtros,.filtros-pie{max-width:calc(100% - 50px)}.filtros{gap:16px 20px}.filtros select{font-size:16px}
+.reja{max-width:calc(100% - 30px);grid-template-columns:1fr;gap:44px}
+.ficha h3{margin-top:22px;font-size:21px}
+.lista-boton .boton,.fin .boton{min-width:0;width:303px;max-width:100%}
+.meses{margin-bottom:50px;min-height:600px}
+.meses::after{background:linear-gradient(100deg,rgba(0,0,0,.5),rgba(0,0,0,.26) 45%,transparent 72%),linear-gradient(transparent 62%,rgba(0,0,0,.62))}
+main>.par:not(#pro,#bodas,#nosotros){margin-bottom:100px}
+.meses-in{left:25px;right:25px;top:calc(var(--cab) + 34px);bottom:34px;flex-direction:column;align-items:flex-start}
+.meses h2{font-size:22px;line-height:28px;margin-bottom:14px}
+.meses li button{font-size:clamp(54px,17vw,80px)}
+.mes-datos{align-self:stretch;width:auto;margin:0}.mes-dato p{margin-bottom:18px}.mes-dato h3{font-size:23px;line-height:28px}
+.velada{margin-bottom:50px}.velada h2,.arco-t h2{font-size:46px}.velada.viva{height:300vh}
+.arco{margin-bottom:60px}.arco.viva{height:230vh}
+.carta{margin-bottom:70px}.frase{font-size:38px;line-height:52px}
+.trayecto{padding:0 25px;margin-bottom:70px}.trayecto ol{font-size:38px;line-height:50px}
+.cuentas{margin-bottom:80px}.dos{grid-template-columns:1fr;gap:44px}.dos.una{grid-template-columns:1fr}
+.pagos{grid-template-columns:1fr;row-gap:0;border-left:1px solid var(--negro);margin-left:5px}
+.pagos li{border-top:0;padding:0 0 32px 28px}.pagos li:last-child{padding-bottom:0}.pagos li::before{left:-5.5px;top:14px}.pagos span{max-width:none}
+.viajes.fotos{margin-bottom:70px}
+.dudas{margin-bottom:80px}.dudas .acor-p>div>div{padding-right:20px}
+.muestras{margin-bottom:80px}.muestras h2{font-size:30px;line-height:35px}.muestras-fila{grid-template-columns:1fr;gap:54px}.muestras .aviso{margin-bottom:40px}
+.fin{margin:90px 0}.fin h2{font-size:38px;line-height:42px;margin-bottom:28px}
+.boda .cab-logo img{height:36px}.boda .cab-logo{top:4px;height:48px;padding:6px 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--crema);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .3s ease-in,visibility 0s .3s;visibility:hidden}
+.barra.ve{transform:none;visibility:visible;transition:transform .3s ease-in}
+.barra p{font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}.barra small{display:block;font-size:14px;line-height:18px;font-weight:500;color:var(--gris)}
+.barra .boton{min-height:48px;padding:0 20px;font-size:15px;flex:none}
+.con-barra .pie{padding-bottom:78px}
+.corta{padding-top:calc(var(--cab) + 54px)}
+.contacto{grid-template-columns:1fr;gap:60px;margin-bottom:80px}
+}
+@media(prefers-reduced-motion:reduce){.carga{display:none}.js .trayecto li{opacity:1}.mes-foto img{transform:none!important}}
