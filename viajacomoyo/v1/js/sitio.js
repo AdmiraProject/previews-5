@@ -91,5 +91,6 @@ if(ruta&&!quieto){
 const voces=$$(".voz"),cuenta=$("#voz-cuenta");let v=0;
 if(voces.length){
 const dice=i=>{v=(i+voces.length)%voces.length;voces.forEach((e,k)=>{e.classList.toggle("ve",k===v);e.setAttribute("aria-hidden",k!==v)});cuenta.textContent=`${v+1} de ${voces.length}`};
-dice(0);$("[data-voz=ant]").onclick=()=>dice(v-1);$("[data-voz=sig]").onclick=()=>dice(v+1);}
+dice(0);$("[data-voz=ant]").onclick=()=>dice(v-1);$("[data-voz=sig]").onclick=()=>dice(v+1);
+let vx=null,vy=0;const caja=$(".voces");caja.style.touchAction="pan-y";caja.addEventListener("pointerdown",e=>{vx=e.clientX;vy=e.clientY});addEventListener("pointerup",e=>{if(vx===null)return;const d=e.clientX-vx,h=e.clientY-vy;vx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(h)*1.4)dice(v+(d<0?1:-1))});addEventListener("pointercancel",()=>vx=null);}
 })();

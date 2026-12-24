@@ -7,6 +7,9 @@ var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,RAIZ=D.body.dat
 /* reseñas */
 var rs=$$('.resena'),ri=0;$$('[data-r]').forEach(function(b){b.addEventListener('click',function(){rs[ri].classList.remove('ve');ri=(ri+ +b.dataset.r+rs.length)%rs.length;rs[ri].classList.add('ve')})});
 
+/* deslizar con el dedo: mismo paso que las flechas */
+$$('.rs,.ej').forEach(function(z){var x=0,y=0;z.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});z.addEventListener('touchend',function(e){var t=e.changedTouches[0],a=t.clientX-x,b=$$('.on button',z.parentNode);if(Math.abs(a)>40&&Math.abs(a)>1.5*Math.abs(t.clientY-y)&&b.length)b[a<0?b.length-1:0].click()},{passive:true})});
+
 /* capas */
 var abierta=null,vuelve=null,capa=$('.capa'),menu=$('#menu'),hojaC=$('#cita');
 C.cierra=function(){cierra()};

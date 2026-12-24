@@ -10,7 +10,7 @@ pestanas($('.pest'),t=>$$('.ligas ul').forEach(u=>u.classList.toggle('on',u.id==
 
 /* reseñas */
 if($('.cita')){const citas=$$('.cita'),av=$$('.avan button');let q=0;const cita=n=>{q=(n+citas.length)%citas.length;citas.forEach((c,i)=>{c.classList.toggle('on',i===q);i===q?c.removeAttribute('aria-hidden'):c.setAttribute('aria-hidden','true')});av.forEach((b,i)=>b.setAttribute('aria-current',i===q));alto()};const cj=$('.citas'),alto=()=>{cj.style.height=chico.matches?citas[q].offsetHeight+'px':''};alto();document.fonts.ready.then(alto);addEventListener('resize',alto);
-$('.fl.i').onclick=()=>cita(q-1);$('.fl.d').onclick=()=>cita(q+1);av.forEach((b,i)=>b.onclick=()=>cita(i))}
+$('.fl.i').onclick=()=>cita(q-1);$('.fl.d').onclick=()=>cita(q+1);av.forEach((b,i)=>b.onclick=()=>cita(i));let tx=0,ty=0;cj.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});cj.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y))cita(q+(x<0?1:-1))},{passive:true})}
 
 /* entradas y película */
 const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');io.unobserve(e.target)}}),{threshold:.2});$$('.rev').forEach(r=>io.observe(r));
