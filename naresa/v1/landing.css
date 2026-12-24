@@ -72,3 +72,4 @@ html:not(.js) .fq li>div{grid-template-rows:1fr}
 .pg{padding-top:128px}.pg>h1,.gra h1{font-size:34px;line-height:38px}.cfl{grid-template-columns:1fr;margin-top:28px}.cat{gap:32px 14px}.cat .f{height:180px}.cat .tj img{max-height:150px}.cat h3{font-size:15px;line-height:19px}.fic{padding-top:104px}.vol{margin-left:8px}.esp1{padding:0 8px 48px;gap:40px}.cot ul li{grid-template-columns:88px 1fr;gap:16px}.cot ul img{width:88px;height:88px}.res{padding:24px}}
 .dc .big2 img{aspect-ratio:1565/834;height:auto;object-fit:cover}
 .nw{white-space:nowrap}.pdp-c li,.pdp-c p,.fic li,.dt dd{text-wrap:pretty}html:not(.js) .pdp-e>:first-child{opacity:1;visibility:visible}
+.fte+.crd{margin-top:64px}@media(max-width:767px){.fte+.crd{margin-top:40px}}

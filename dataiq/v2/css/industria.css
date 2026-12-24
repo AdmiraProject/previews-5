@@ -118,3 +118,4 @@
 @media(max-width:374px){.p-fin .it .h2,.p-sal .it .h2{font-size:50px;line-height:65px}.ihi h1{font-size:34px;line-height:44px}}
 /* entrada: 450 ms con 200 de espera */
 @media(prefers-reduced-motion:no-preference){.ind .ihi{animation:fade .45s var(--ea) .2s both}.js .ind .fvi .anim:not(.in),.js.ind .fvi .anim:not(.in){opacity:0}.fvi .anim.in{transition:opacity .45s var(--ea) .2s}}
+.cel{margin-bottom:22px}.cel .mk{height:auto}.cel img{width:auto;height:52px}.cel img[alt="P&G"]{height:96px}

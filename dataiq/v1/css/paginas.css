@@ -142,3 +142,4 @@
 .uso main blockquote,.uso main h1,.uso main h2{text-wrap:balance}
 @media(max-width:374px){.uso main h1{font-size:42px;line-height:50px}.uso main h2{font-size:30px;line-height:39px}}
 @media(min-width:1024px) and (max-width:1111px){.col3{zoom:.9;left:36px}}@media(max-width:374px){.col3{zoom:.9}}
+.lgx .lgo{width:236px;height:92px}.lgx .lgo img{transform:scale(1.65)}.lgx{margin-top:28px}.u-t .lgx+blockquote{margin-top:20px}

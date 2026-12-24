@@ -159,3 +159,4 @@ main .b,.num button,.num button b,.num button *{transition-duration:.3s;transiti
 /* gracias: todo centrado, sin las medidas de la portada */
 .gra h1{width:auto;max-width:none;min-height:0;height:auto;margin:20px auto 0;text-align:center}.gra p{margin-top:12px}
 .s-cta h2{text-wrap:balance}@media(min-width:1024px) and (max-width:1111px){.s-cta h2{font-size:28px}}
+.lgx .lgo{width:236px;height:92px}.lgx .lgo img{transform:scale(1.65)}.lgx{margin-bottom:24px}@media(min-width:1024px){.cit-v{min-height:300px}}
