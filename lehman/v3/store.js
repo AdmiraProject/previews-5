@@ -15,7 +15,7 @@ function draw(){
   box.innerHTML=cart.length?cart.map((l,i)=>`<li class="cl"><img src="${base}img/${P[l.id].img}" alt="" width="88" height="96"><div class="cl-b"><p class="cl-t">${P[l.id].n}</p><p class="cl-m">${P[l.id].size}</p><div class="cl-q"><button type="button" data-q="${i},-1" aria-label="Quitar uno">−</button><span aria-live="polite">${l.q}</span><button type="button" data-q="${i},1" aria-label="Añadir uno">+</button></div></div><p class="cl-p">${eur(l.q*price(l))}</p></li>`).join(''):'';
   const c=$('.cart');c.classList.toggle('is-empty',!cart.length);
   $('[data-total]').textContent=eur(total());
-  const left=45-total();$('[data-ship]').textContent=left>0?`Envío a la Península 3,95 €. Gratis si añades ${eur(left)} más.`:'Envío gratis a la Península.';
+  const left=45-total();$('[data-ship]').textContent=left>0?`Envío a la Península 3,95 €. Gratis si añades ${eur(left)} más.`:'Envío gratis en Península y Baleares.';
   
   const a=$('[data-checkout]');a.href=checkout();
 }
@@ -32,7 +32,7 @@ document.addEventListener('click',e=>{
   else if('q' in d){const [i,n]=d.q.split(',').map(Number);cart[i].q+=n;if(cart[i].q<1)cart.splice(i,1);save()}
   else if('tab' in d){const g=t.closest('[data-tabs]');$$('[data-tab]',g).forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$$('[data-panel]',g).forEach(p=>p.hidden=p.dataset.panel!==d.tab)}
   else if('thumb' in d){const g=t.closest('[data-gallery]'),i=+d.thumb;const tr=$('[data-track]',g);tr.scrollTo({left:tr.children[i].offsetLeft-tr.children[0].offsetLeft,behavior:reduce?'auto':'smooth'});$$('[data-thumb]',g).forEach(b=>b.classList.toggle('on',b===t))}
-  else if('go' in d){const tr=$('[data-slider]',t.closest('[data-sl]'));tr.scrollBy({left:+d.go*(tr.children[0].offsetWidth+24),behavior:reduce?'auto':'smooth'})}
+  else if('go' in d){const tr=$('[data-slider]',t.closest('[data-sl]'));tr.scrollBy({left:+d.go*(tr.children[0].offsetWidth+20),behavior:reduce?'auto':'smooth'})}
   else if('pause' in d){const x=document.querySelector(d.pause);const p=x.classList.toggle('paused');t.setAttribute('aria-label',p?'Reanudar':'Pausar');t.classList.toggle('is-paused',p)}
   else if('ann' in d){ann(+d.ann)}
 });
@@ -43,11 +43,11 @@ document.addEventListener('keydown',e=>{const d=$('.drawer.is-open');
 /* caja de compra: unidad o suscripción, 1 o 2 botes */
 $$('[data-buy]').forEach(f=>{
   const id0=f.dataset.buy, id2=f.dataset.buy2, sel=$('[data-packsel]',f), q=$('[data-qty]',f);
-  const upd=()=>{const two=sel?sel.value==='2':!!id2&&f.querySelector('[name^=plan]:checked')?.value==='2',id=two?id2:id0,sub=!two&&f.querySelector('[name^=plan]:checked')?.value==='1',n=sub||!q?1:+q.value;if(q){$$('[data-step]',f).forEach(b=>b.disabled=sub);if(sub){q.value=1;const o=$('[data-qshow]',f);if(o)o.textContent=1}}
+  const upd=()=>{const two=sel?sel.value==='2':!!id2&&f.querySelector('[name^=plan]:checked')?.value==='2',id=two?id2:id0,sub=!two&&f.querySelector('[name^=plan]:checked')?.value==='1',n=q?+q.value:1;
     $$('[data-opt]',f).forEach(o=>{const on=o.querySelector('input').checked;o.classList.toggle('on',on)});
     $$('[data-once]',f).forEach(e=>e.textContent=eur(P[id].price));$$('[data-subopt]',f).forEach(e=>e.hidden=!!two);
     if(two&&sel){const r=f.querySelector('[name^=plan][value="0"]');if(r&&!r.checked){r.checked=true;return upd()}}
-    $$('[data-price]',f).forEach(e=>e.textContent=eur(n*(sub?P[id].sub:P[id].price)));$$('[data-lb]',f).forEach(e=>{e._l=e._l||e.textContent;e.textContent=sub?'Suscribirme':e._l});f._s=[id,sub,n];const sh=document.querySelector('[data-shp]');if(sh){const t=n*(sub?P[id].sub:P[id].price);sh.textContent=sub?'El envío se calcula al finalizar la compra.':t>=45?'Envío gratis a la Península.':'Con envío a la Península, '+eur(t+3.95)+'. Gratis desde 45 €.'}const bb=document.querySelector('[data-blb]');if(bb){bb.textContent=sub?'Suscribirme':id==='duplo'?'Añadir dos botes':'Añadir la crema';document.querySelector('[data-bpr]').textContent=eur(n*(sub?P[id].sub:P[id].price))}};
+    $$('[data-price]',f).forEach(e=>e.textContent=eur(n*(sub?P[id].sub:P[id].price)));$$('[data-lb]',f).forEach(e=>{e._l=e._l||e.textContent;e.textContent=sub?'Suscribirme en la tienda':e._l});f._s=[id,sub,n]};
   f.addEventListener('change',upd);f.addEventListener('submit',e=>{e.preventDefault();const [id,sub]=f._s;sub?location.assign(SHOP+'/products/'+P[id].h):add(...f._s)});
   $$('[data-step]',f).forEach(b=>b.addEventListener('click',()=>{q.value=Math.max(1,Math.min(9,+q.value+ +b.dataset.step));const o=$('[data-qshow]',f);if(o)o.textContent=q.value;upd()}));upd()});
 /* galería: marca la miniatura visible */
@@ -64,12 +64,3 @@ const rv=$$('[data-rv]');if(rv.length&&!reduce&&'IntersectionObserver' in window
 $$('video[data-auto]').forEach(v=>{if(!reduce)v.play().catch(()=>{})});
 addEventListener('pageshow',draw);draw();window.LEHMAN={add,open,get cart(){return cart},checkout};
 })();
-
-/* opiniones que rotan, línea de avance de los carruseles y barra de compra fija */
-(()=>{const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const q=$$('[data-quote]');if(q.length){let i=0,t;const b=$$('[data-qgo]');const go=n=>{q[i].classList.remove('on');b[i].setAttribute('aria-pressed','false');i=n%q.length;q[i].classList.add('on');b[i].setAttribute('aria-pressed','true')};b.forEach((x,n)=>x.addEventListener('click',()=>{clearInterval(t);go(n)}));if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>document.hidden||go(i+1),6000);q[0].parentElement.addEventListener('focusin',()=>clearInterval(t))}
-$$('[data-sl]').forEach(s=>{const t=s.querySelector('[data-slider]'),l=s.querySelector('[data-line]');if(!l)return;const f=()=>{const r=t.clientWidth/t.scrollWidth;l.hidden=r>.995;l.firstElementChild.style.width=r*100+'%';l.firstElementChild.style.transform='translateX('+(t.scrollLeft/t.clientWidth*100)+'%)'};t.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()});
-const bar=document.querySelector('.bar'),mk=document.querySelector('.buy .cta');if(bar&&mk)new IntersectionObserver(e=>bar.classList.toggle('on',!e[0].isIntersecting)).observe(mk);
-})();
-
-document.querySelector('[data-bar]')?.addEventListener('click',()=>document.querySelector('[data-buy]').requestSubmit());
